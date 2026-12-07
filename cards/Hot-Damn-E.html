@@ -255,7 +255,7 @@
   }
   .move-head {
     display: flex;
-    align-items: baseline;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 8px;
   }
@@ -266,7 +266,15 @@
     text-transform: uppercase;
     color: rgba(232, 197, 106, .8);
   }
-  .move h2 { font-size: 4.3cqw; }
+  .move h2 { font-size: 4.3cqw; line-height: 1.08; overflow-wrap: anywhere; min-width: 0; flex: 1 1 auto; }
+  .move h2.move-long { font-size: 3.5cqw; }
+  .move-effect {
+    margin: 0.28em 0 0;
+    font-size: 2.85cqw;
+    line-height: 1.28;
+    color: rgba(244, 234, 214, .9);
+  }
+  .move-effect:empty { display: none; margin: 0; }
   .tag {
     font-size: 2.2cqw;
     letter-spacing: 0.16em;
@@ -425,9 +433,10 @@
           <section class="move">
             <p class="eyebrow">Signature move</p>
             <div class="move-head">
-              <h2>Country Like ne Dance</h2>
+              <h2 class="">Country Line Dance</h2>
               <span class="tag">Attack</span>
             </div>
+            <p class="move-effect">Builds a tool that lets everyone through.</p>
           </section>
           <p class="dex">Chaos Manager</p>
           <p class="foot">COMPANY POKÉDEX · CAUGHT 2023 · PRIVATE TRAINER GIFT</p>
