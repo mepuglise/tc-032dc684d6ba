@@ -199,6 +199,30 @@ def pp_inject_actions():
             except Exception: pass
 try: pp_inject_actions()
 except Exception as e: print('pp-actions: skipped:',e,file=sys.stderr)
+# --- Prev/Next gallery navigation (POK-35, 2026-12-12) ------------------------------------------
+# Elizabeth asked for forward/back arrows between cards. Every cards/*.html loads ../nav.js, which
+# draws the Prev/Next/Gallery controls in the gallery order of index.html. Idempotent (marker 'nav.js'):
+# re-adds the tag if a card is re-copied from a source without it (e.g. a held special). Never raises.
+NAV_TAG='<script src="../nav.js?v=20261212" defer></script>'
+def pp_inject_nav():
+    cdir=os.path.join(D,'cards')
+    if not os.path.isdir(cdir): return
+    for f in sorted(os.listdir(cdir)):
+        if not f.endswith('.html'): continue
+        fp=os.path.join(cdir,f)
+        try:
+            s=open(fp,encoding='utf-8').read()
+            if 'nav.js' in s: continue
+            i=s.rfind('</body>')
+            if i<0: i=s.rfind('</BODY>')
+            if i<0: continue
+            tmp=fp+'.bak-nav'
+            with open(tmp,'w',encoding='utf-8') as fh: fh.write(s[:i]+NAV_TAG+'\n'+s[i:])
+            shutil.copymode(fp,tmp); os.replace(tmp,fp)
+        except Exception as e:
+            print('nav: could not wire',f,':',e,file=sys.stderr)
+try: pp_inject_nav()
+except Exception as e: print('nav: skipped:',e,file=sys.stderr)
 # ---------------------------------------------------------------------------------------------
 items=[]
 # --- Employee-number gallery order + thumbnail labels (2026-12-12) --------------------------------
