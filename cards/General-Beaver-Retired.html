@@ -1,0 +1,201 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>General Beaver, Retired</title>
+<style>
+body{margin:0;background:#1b1712;display:flex;justify-content:center;padding:14px 0;font-family:Georgia,'Times New Roman',serif}
+.mtg{width:390px;height:546px;background:#111;border-radius:18px;padding:13px;box-sizing:border-box;box-shadow:0 8px 30px #000a}
+.frame{height:100%;border-radius:10px;background:linear-gradient(160deg,#e9d7a8,#c9a35c 55%,#9b7432);padding:8px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;position:relative}
+.bar{background:linear-gradient(#f4ead0,#d9c597);border:2px solid #6b5124;border-radius:9px/14px;padding:5px 9px;display:flex;justify-content:space-between;align-items:center;box-shadow:inset 0 0 4px #fff8}
+.name{font-weight:bold;font-size:17px;color:#1a120a}
+.gems{display:flex;gap:3px}.g{width:17px;height:17px;border-radius:50%;font:bold 11px/17px Arial;text-align:center;color:#111;box-shadow:0 1px 1px #0008;border:1px solid #0006}
+.r{background:#f08a6c}.w{background:#fbf6dc}.c{background:#cbc4bb}
+.art{height:228px;width:100%;border:2px solid #4a3818;object-fit:cover;object-position:center 40%;box-sizing:border-box;display:block}
+.type{font-size:13.5px;font-weight:bold}.set{width:16px;height:16px;border-radius:50%;background:radial-gradient(#ffe8a0,#b47a1a);border:1px solid #5a3c0a}
+.text{flex:1;background:#f6efdc;border:2px solid #6b5124;padding:8px 10px;font-size:12.3px;line-height:1.35;color:#1d140a}
+.text p{margin:0 0 6px}.text i{color:#3c2e1c}
+.pt{position:absolute;right:14px;bottom:20px;background:linear-gradient(#f4ead0,#d2bb86);border:2px solid #6b5124;border-radius:7px;font:bold 17px Georgia;padding:2px 11px}
+.foot{font:9px Arial;color:#3a2a10;display:flex;justify-content:space-between;padding:0 4px;height:12px}
+.flipwrap{perspective:1200px;cursor:pointer}
+.flipcard{position:relative;width:390px;height:546px;transition:transform .7s;transform-style:preserve-3d}
+.card.flipped .flipcard{transform:rotateY(180deg)}
+.flipcard>.mtg,.flipcard>.backface{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.backface{transform:rotateY(180deg);border-radius:18px;overflow:hidden;background:#100c14;box-shadow:0 8px 30px #000a}
+.backface img{width:100%;height:100%;object-fit:cover;display:block}
+.hint{color:#cbb98f;font:12px Arial;text-align:center;margin:8px 0 0}
+body{flex-direction:column;align-items:center}
+</style></head><body><div class="card flipwrap" id="card"><div class="flipcard"><div class="mtg"><div class="frame">
+<div class="bar"><span class="name">General Beaver, Retired</span><span class="gems"><span class="g c">4</span><span class="g r">★</span><span class="g w">☀</span></span></div>
+<img class="art" src="../portraits/special-rick-colorado.jpg" alt="Original cartoon beaver mascot in a red cap and a medal-covered general's jacket, holding a brisket sandwich and an advisor's briefcase outside a giant roadside travel center at sunset">
+<div class="bar"><span class="type">Legendary Creature — Beaver Advisor</span><span class="set"></span></div>
+<div class="text">
+<p><b>Vigilance, Pit Stop</b></p>
+<p><b>Former General Officer</b> — When General Beaver enters the battlefield, every meeting gains one more “quick thought.”</p>
+<p><b>{T}, Fill Up:</b> Draw a card, gain 2 jerky and a brisket sandwich. Activate only at a gas station with at least 100 pumps.</p>
+<p><i>“Retirement is just a four-star rest stop with better restrooms.”</i></p>
+</div>
+<div class="foot"><span>COMPANY POKÉDEX · CAUGHT 2024 · COLORADO · PRIVATE TRAINER GIFT</span><span></span></div>
+<div class="pt">4/4</div>
+</div></div>
+<div class="backface"><img src="../assets/card-back.jpg" alt="TEC Solutions card back with a spinning baseball."></div></div></div>
+<p class="hint">Tap the card to flip it.</p>
+<script>(function(){var card=document.getElementById("card");card.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("button"))return;card.classList.toggle("flipped");});})();</script>
+
+<style id="pp-actions-css">
+  .pp-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0}
+  @media (max-height:820px){body:has(.stage) .pp-actions{margin-top:-8px;margin-bottom:-10px}
+    body:has(.stage) .pp-actions button{height:28px}}
+  .pp-actions button{appearance:none;-webkit-appearance:none;cursor:pointer;border:1px solid rgba(232,197,106,.7);
+    background:linear-gradient(180deg,rgba(48,36,18,.92),rgba(20,14,10,.92));color:#e8c56a;
+    font:600 11.5px/1 "Avenir Next","Segoe UI",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;
+    padding:0 14px;height:32px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35);white-space:nowrap}
+  .pp-actions button:active{transform:translateY(1px)}
+  .pp-actions button[disabled]{opacity:.6;cursor:default}
+</style>
+<div class="pp-actions" id="pp-actions">
+  <button type="button" id="pp-download">Download card</button>
+  <button type="button" id="pp-copy">Copy link</button>
+</div>
+<script id="pp-actions-js">
+(function () {
+  var dl = document.getElementById("pp-download");
+  var cp = document.getElementById("pp-copy");
+  if (!dl || !cp) return;
+
+  function flash(btn, text, ms) {
+    var old = btn.getAttribute("data-pp-label") || btn.textContent;
+    btn.setAttribute("data-pp-label", old);
+    btn.textContent = text;
+    clearTimeout(btn._ppT);
+    btn._ppT = setTimeout(function () { btn.textContent = old; btn.disabled = false; }, ms || 1800);
+  }
+
+  function blobToDataURL(blob) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(fr.result); };
+      fr.onerror = function () { reject(fr.error); };
+      fr.readAsDataURL(blob);
+    });
+  }
+
+  var cache = {};
+  function toDataURL(url) {
+    if (!url || /^data:/i.test(url) || /^blob:/i.test(url)) return Promise.resolve(url);
+    var abs = new URL(url, document.baseURI).href;
+    if (!cache[abs]) {
+      cache[abs] = fetch(abs).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status + " for " + abs);
+        return r.blob();
+      }).then(blobToDataURL);
+    }
+    return cache[abs];
+  }
+
+  function inlineCssUrls(css) {
+    var re = /url\(\s*(['"]?)([^'")]+)\1\s*\)/g, jobs = [], m;
+    while ((m = re.exec(css))) {
+      (function (whole, raw) {
+        var u = raw.trim();
+        if (!u || u.charAt(0) === "#" || u.slice(0, 3).toLowerCase() === "%23" || /^data:/i.test(u)) return;
+        jobs.push(toDataURL(u).then(function (d) { return [whole, 'url("' + d + '")']; }, function () { return null; }));
+      })(m[0], m[2]);
+    }
+    return Promise.all(jobs).then(function (pairs) {
+      pairs.forEach(function (p) { if (p) css = css.split(p[0]).join(p[1]); });
+      return css;
+    });
+  }
+
+  function fileName() {
+    var n = "";
+    try { n = decodeURIComponent((location.pathname.split("/").pop() || "")); } catch (e) { n = location.pathname.split("/").pop() || ""; }
+    n = n.replace(/\.html?$/i, "");
+    if (!n) n = (document.title || "card").trim();
+    return n.replace(/[\\/:*?"<>|]+/g, "-") + ".html";
+  }
+
+  function buildOfflineHTML() {
+    var root = document.documentElement.cloneNode(true);
+    var liveImgs = Array.prototype.slice.call(document.querySelectorAll("img"));
+    var cloneImgs = Array.prototype.slice.call(root.querySelectorAll("img"));
+    var jobs = [];
+    liveImgs.forEach(function (img, i) {
+      var src = img.getAttribute("src") || img.currentSrc || "";
+      var c = cloneImgs[i];
+      if (!c) return;
+      c.removeAttribute("srcset");
+      jobs.push(toDataURL(src).then(function (d) { c.setAttribute("src", d); }));
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("source[srcset]"), function (s) { s.removeAttribute("srcset"); });
+    Array.prototype.forEach.call(root.querySelectorAll("style"), function (st) {
+      jobs.push(inlineCssUrls(st.textContent).then(function (css) { st.textContent = css; }));
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("[style]"), function (el) {
+      jobs.push(inlineCssUrls(el.getAttribute("style")).then(function (css) { el.setAttribute("style", css); }));
+    });
+    return Promise.all(jobs).then(function () {
+      Array.prototype.forEach.call(root.querySelectorAll("#pp-actions, #pp-actions-css, #pp-actions-js"), function (el) {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      });
+      var cards = root.querySelectorAll(".card");
+      Array.prototype.forEach.call(cards, function (c) {
+        c.classList.remove("flipped");
+        c.removeAttribute("style");
+      });
+      // drop the marker comment
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_COMMENT, null, false), drop = [], node;
+      while ((node = walker.nextNode())) { if (/pp-actions/.test(node.nodeValue || "")) drop.push(node); }
+      drop.forEach(function (n) { n.parentNode.removeChild(n); });
+      var dt = document.doctype;
+      var pre = dt ? "<!DOCTYPE " + dt.name + (dt.publicId ? ' PUBLIC "' + dt.publicId + '"' : "") + (!dt.publicId && dt.systemId ? " SYSTEM" : "") + (dt.systemId ? ' "' + dt.systemId + '"' : "") + ">\n" : "<!DOCTYPE html>\n";
+      return pre + root.outerHTML;
+    });
+  }
+
+  dl.addEventListener("click", function () {
+    dl.disabled = true;
+    buildOfflineHTML().then(function (htmlText) {
+      var blob = new Blob([htmlText], { type: "text/html;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = fileName();
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 4000);
+      flash(dl, "Saved!", 1800);
+    }).catch(function (err) {
+      if (window.console) console.warn("Download card failed:", err);
+      flash(dl, "Try again", 2200);
+    });
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  cp.addEventListener("click", function () {
+    var link = window.location.href;
+    var done = function (ok) { flash(cp, ok ? "Copied!" : "Copy failed", 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(link).then(function () { done(true); }, function () { done(fallbackCopy(link)); });
+    } else {
+      done(fallbackCopy(link));
+    }
+  });
+})();
+</script>
+
+</body></html>
