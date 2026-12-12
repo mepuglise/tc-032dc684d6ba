@@ -224,6 +224,26 @@ def pp_inject_nav():
 try: pp_inject_nav()
 except Exception as e: print('nav: skipped:',e,file=sys.stderr)
 # ---------------------------------------------------------------------------------------------
+# --- 480x480 center-cropped square thumbnails + cache-buster (2026-12-12) -------------------------
+THUMB_V='20261212e'  # bump when thumbnails change so phones/CDN refetch
+def _card_art_path(s):
+    """Displayed art for a card: composites/ artbg if it exists on disk, else the main portrait."""
+    for pat in (r'<img class="artbg" src="\.\./(composites/[^"]+)"', r'<img src="\.\./(portraits/[^"]+)"'):
+        mm=re.search(pat,s)
+        if mm and os.path.exists(os.path.join(D,mm.group(1))): return os.path.join(D,mm.group(1))
+    return None
+def make_thumb(n,s,t,m):
+    """Ensure thumbs/<n>.jpg exists and is exactly 480x480 (center-crop square, LANCZOS, q88)."""
+    try:
+        if os.path.exists(t) and Image.open(t).size==(480,480): return
+    except Exception: pass
+    im=None
+    a=_card_art_path(s)
+    if a: im=Image.open(a).convert('RGB')
+    elif m: im=Image.open(io.BytesIO(base64.b64decode(m.group(1)))).convert('RGB')
+    if im is None: print('thumb: no art for',n,file=sys.stderr); return
+    w,h=im.size; k=min(w,h); l,tp=(w-k)//2,(h-k)//2
+    im.crop((l,tp,l+k,tp+k)).resize((480,480),Image.LANCZOS).save(t,'JPEG',quality=88)
 items=[]
 # --- Employee-number gallery order + thumbnail labels (2026-12-12) --------------------------------
 # Elizabeth (2026-12-12): ALL cards, regulars and specials alike, sort by employee number ascending and
@@ -250,10 +270,9 @@ for f in sorted(os.listdir(os.path.join(D,'cards')),key=_sort_key):
     n=f[:-5]; s=open(os.path.join(D,'cards',f),encoding='utf-8',errors='ignore').read()
     m=re.search(r'class="art">\s*<img src="data:image/\w+;base64,([^"]+)"',s) or re.search(r'data:image/\w+;base64,([^"\')]+)',s)
     t=os.path.join(D,'thumbs',n+'.jpg')
-    if m and not os.path.exists(t):
-        im=Image.open(io.BytesIO(base64.b64decode(m.group(1)))).convert('RGB'); im.thumbnail((480,480)); im.save(t,quality=82)
+    make_thumb(n,s,t,m)
     items.append((n,dex_number(f)[1]))
-cards=''.join(f'<a class="c" href="cards/{html.escape(n)}.html"><img src="thumbs/{html.escape(n)}.jpg" alt="{html.escape((lab+" — " if lab else "")+n.replace("-"," "))}" loading="lazy"><span>{html.escape(lab or n.replace("-"," "))}</span></a>' for n,lab in items) or '<p style="grid-column:1/-1;text-align:center;opacity:.8;font-size:1rem;padding:40px 0">Cards are being caught… check back soon!</p>'
+cards=''.join(f'<a class="c" href="cards/{html.escape(n)}.html"><img src="thumbs/{html.escape(n)}.jpg?v={THUMB_V}" alt="{html.escape((lab+" — " if lab else "")+n.replace("-"," "))}" loading="lazy"><span>{html.escape(lab or n.replace("-"," "))}</span></a>' for n,lab in items) or '<p style="grid-column:1/-1;text-align:center;opacity:.8;font-size:1rem;padding:40px 0">Cards are being caught… check back soon!</p>'
 open(os.path.join(D,'index.html'),'w').write(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>TEC Company Pokedex - Circa 2026</title>
 <style>body{{margin:0;font-family:system-ui,sans-serif;background:#12101c;color:#f3eefc}}header{{padding:20px 16px 8px;text-align:center}}h1{{font-size:1.4rem;margin:0 0 6px}}p{{margin:0;opacity:.7;font-size:.85rem}}
 .g{{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;padding:16px;max-width:1000px;margin:auto}}
