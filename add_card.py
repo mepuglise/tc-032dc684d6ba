@@ -225,7 +225,7 @@ try: pp_inject_nav()
 except Exception as e: print('nav: skipped:',e,file=sys.stderr)
 # ---------------------------------------------------------------------------------------------
 # --- 480x480 center-cropped square thumbnails + cache-buster (2026-12-12) -------------------------
-THUMB_V='20261212f'  # bump when thumbnails change so phones/CDN refetch
+THUMB_V='20261213a'  # bump when thumbnails change so phones/CDN refetch
 def _card_art_path(s):
     """Displayed art for a card: composites/ artbg if it exists on disk, else the main portrait."""
     for pat in (r'<img class="artbg" src="\.\./(composites/[^"]+)"', r'<img src="\.\./(portraits/[^"]+)"'):
